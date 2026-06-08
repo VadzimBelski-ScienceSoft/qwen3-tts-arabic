@@ -1,0 +1,23 @@
+From upstream QwenLM/Qwen3-TTS (qwen_tts/core/models/modeling_qwen3_tts.py)
+
+Inside Qwen3TTSForConditionalGeneration.generate(), after computing
+effective_lengths, the talker codes and hidden states are sliced
+from index 0. The first token corresponds to the BOS produced by the
+talker, which the codec tokenizer decodes as a noticeable audio
+artifact at the start of every utterance.
+
+Skipping the first token removes the artifact cleanly.
+
+--- a/qwen_tts/core/models/modeling_qwen3_tts.py
++++ b/qwen_tts/core/models/modeling_qwen3_tts.py
+@@ -2286,8 +2286,9 @@ class Qwen3TTSForConditionalGeneration(Qwen3TTSPreTrainedModel, GenerationMixin)
+         has_stop_token = is_stop_token.any(dim=1)
+         effective_lengths = torch.where(has_stop_token, stop_indices, talker_codes.shape[1])
+
+-        talker_codes_list = [talker_codes[i, :length, ] for i, length in enumerate(effective_lengths)]
+-        talker_hidden_states_list = [talker_hidden_states[i, :length, :] for i, length in enumerate(effective_lengths)]
++        # Skip the first token (BOS) to avoid decoding it as an audio artifact.
++        talker_codes_list = [talker_codes[i, 1:length, ] for i, length in enumerate(effective_lengths)]
++        talker_hidden_states_list = [talker_hidden_states[i, 1:length, :] for i, length in enumerate(effective_lengths)]
+
+         return talker_codes_list, talker_hidden_states_list

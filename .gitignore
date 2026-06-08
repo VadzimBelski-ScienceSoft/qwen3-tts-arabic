@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.python-version
+
+# Training artifacts
+output/
+checkpoints/
+wandb/
+runs/
+*.log
+train.log
+*.tfevents.*
+
+# Data & audio
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.pcm
+*.npy
+train_raw.jsonl
+train_with_codes.jsonl
+!examples/*.jsonl
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# uv / pip
+uv.lock

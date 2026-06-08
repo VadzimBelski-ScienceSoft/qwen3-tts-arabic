@@ -1,0 +1,29 @@
+[project]
+name = "qwen3-tts-arabic"
+version = "0.1.0"
+description = "Arabic fine-tuning for Qwen3-TTS-12Hz-1.7B-Base"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Vadim Belski" },
+]
+dependencies = [
+    "qwen-tts",
+    "torch>=2.4.0",
+    "accelerate>=0.30.0",
+    "transformers>=4.44.0",
+    "safetensors>=0.4.0",
+    "librosa>=0.10.0",
+    "soundfile>=0.12.0",
+    "numpy>=1.24.0",
+    "tensorboard>=2.16.0",
+]
+
+[project.optional-dependencies]
+wandb = ["wandb>=0.18.0"]
+
+[project.urls]
+"Base model"      = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+"Arabic checkpoint" = "https://huggingface.co/vadimbelsky/qwen3-TTS-KSA"
+"Upstream repo"   = "https://github.com/QwenLM/Qwen3-TTS"

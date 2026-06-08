@@ -1,0 +1,3 @@
+{"audio":"./data/utt_0001.wav","text":"مرحباً، كيف حالك اليوم؟","ref_audio":"./data/ref.wav"}
+{"audio":"./data/utt_0002.wav","text":"السلام عليكم ورحمة الله وبركاته.","ref_audio":"./data/ref.wav"}
+{"audio":"./data/utt_0003.wav","text":"He said he would be here by noon.","ref_audio":"./data/ref.wav","language":"english"}
